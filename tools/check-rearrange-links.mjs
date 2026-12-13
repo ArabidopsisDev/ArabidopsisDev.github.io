@@ -51,6 +51,16 @@ for (const archive of ["diary/index.html", "diary/2026-09-29/index.html"]) {
   if (!html.includes('http-equiv="refresh"') || html.includes('class="diary-entry"')) failures.push("Full diary archive remains: " + archive);
 }
 const home = fs.readFileSync(path.join(root, "stories/rearrange/index.html"), "utf8");
+const renderedStars = [...home.matchAll(/data-map-node="([^"]+)"/gu)].map(match => match[1]);
+if (renderedStars.length !== atlas.ids.length || atlas.ids.some(id => !renderedStars.includes(id))) {
+  failures.push("The rendered star map does not match the current stories");
+}
+if (!home.includes(`data-home-focus="${atlas.initialFocus}"`)) failures.push("Map does not open on the latest story");
+const renderedEdges = new Set([...home.matchAll(/data-atlas-edge data-from="([^"]+)" data-to="([^"]+)"/gu)]
+  .map(([, from, to]) => from + "|" + to));
+if (renderedEdges.size !== atlas.edges.length || atlas.edges.some(e => !renderedEdges.has(e.from + "|" + e.to))) {
+  failures.push("Rendered map is missing story connections or contains stale links");
+}
 for (const lens of atlas.lenses) if (!home.includes(lens.quote)) failures.push("Missing exact quotation: " + lens.id);
 if (home.includes("五个场景") || home.includes(" / 15")) failures.push("Fixed-size sequence remains on homepage");
 if (failures.length) {

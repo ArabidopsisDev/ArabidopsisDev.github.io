@@ -12,9 +12,9 @@ eleventyComputed:
 ---
 <article class="edition-scene" data-story-node="{{ scene.slug }}" data-movement="{{ scene.movement }}" style="--movement-color: {{ scene.movementInfo.color }}">
   <header class="scene-hero">
-    <div class="scene-sky" aria-hidden="true"><div class="cosmos-stars"></div><div class="scene-orbit"></div></div>
+    <div class="scene-sky" aria-hidden="true"><div class="scene-orbit"></div></div>
     <div class="scene-hero-inner shell">
-      <div class="scene-route"><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}">← 返回星图</a><span>把世界重新编排</span></div>
+      <div class="scene-route"><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}?focus={{ scene.slug }}#constellations">← 返回星图</a><span>把世界重新编排</span></div>
       <div class="scene-title-page">
         <div class="scene-lenses" aria-label="阅读视角">{% for lens in rearrangeAtlas.lenses %}{% if lens.id in scene.lenses %}<span>{{ lens.title }}</span>{% endif %}{% endfor %}</div>
         <p class="scene-movement-name" lang="en">{{ scene.movementInfo.english }}</p>
@@ -37,5 +37,5 @@ eleventyComputed:
       {% if scene.kind == 'diary' %}<details class="source-note"><summary>日记如何进入这段故事？</summary><p>依据相关日记与书稿材料改写、合并，保留尚未确定的结果。</p><ul>{% for reference in scene.sources %}<li>{{ reference }}</li>{% endfor %}</ul></details>{% else %}<details class="source-note"><summary>这段故事从哪里来？</summary><p>依据原书材料删并与重排，保留连续叙述与不确定之处。</p><ul>{% for passage in scene.passages %}<li>书页 {{ passage.page }} · {{ passage.title }}</li>{% endfor %}</ul></details>{% endif %}
     </div>
   </div>
-  <section class="scene-exit"><div class="shell scene-exit-inner"><div class="scene-exit-heading"><p class="eyebrow">FOLLOW THE RESONANCE</p><h2>这个问题，<br>还出现在哪里？</h2><p>这些联系通向不同年份，也通向正在写的生活。</p></div><div class="scene-exit-routes">{% for route in scene.routes %}<a href="{{ route.href | relativeUrl(page.url) }}"><span>{{ '日记 · ' ~ route.range if route.kind == 'diary' else '回忆录' }}</span><strong>{{ route.label }}</strong><p>{{ route.note }}</p><b aria-hidden="true">↗</b></a>{% endfor %}<a class="route-map" href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}">回到星图，从别处进入</a></div></div></section>
+  <section class="scene-exit"><div class="shell scene-exit-inner"><div class="scene-exit-heading"><p class="eyebrow">FOLLOW THE RESONANCE</p><h2>这个问题，<br>还出现在哪里？</h2><p>这些联系通向不同年份，也通向正在写的生活。</p></div><div class="scene-exit-routes">{% for route in scene.routes %}<a href="{{ route.href | relativeUrl(page.url) }}"><span>{{ '日记 · ' ~ route.range if route.kind == 'diary' else '回忆录' }}</span><strong>{{ route.label }}</strong><p>{{ route.note }}</p><b aria-hidden="true">↗</b></a>{% endfor %}<a class="route-map" href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}?focus={{ scene.slug }}#constellations">回到星图，从别处进入</a></div></div></section>
 </article>

@@ -24,48 +24,6 @@
     document.querySelectorAll("[data-story-progress]").forEach((element) => { element.textContent = "还没有留下足迹。从任何一处进入都可以。"; });
   }));
 
-  const atlas = document.querySelector("[data-atlas-map]");
-  if (atlas) {
-    const points = [...atlas.querySelectorAll("[data-map-node]")];
-    const edges = [...atlas.querySelectorAll("[data-atlas-edge]")];
-    const controls = [...document.querySelectorAll("[data-atlas-lens]")];
-    const status = document.querySelector("[data-lens-status]");
-    const captionTitle = document.querySelector("[data-atlas-caption-title]");
-    const captionNote = document.querySelector("[data-atlas-caption-note]");
-    const highlight = (point) => {
-      const id = point?.dataset.mapNode;
-      const related = new Set();
-      edges.forEach((edge) => {
-        const active = !!id && (edge.dataset.from === id || edge.dataset.to === id);
-        edge.classList.toggle("is-active", active);
-        if (active) { related.add(edge.dataset.from); related.add(edge.dataset.to); }
-      });
-      points.forEach((star) => star.classList.toggle("is-connected", related.has(star.dataset.mapNode)));
-      if (captionTitle) captionTitle.textContent = point?.dataset.atlasTitle || "从一个让你在意的问题出发";
-      if (captionNote) captionNote.textContent = point
-        ? point.dataset.atlasNote + (point.dataset.atlasReading ? " 当前回看：" + point.dataset.atlasReading : "")
-        : "拖动图面探索；也可以从上方目录找到一段经历。";
-    };
-    points.forEach((point) => {
-      point.addEventListener("pointerenter", () => highlight(point));
-      point.addEventListener("focus", () => highlight(point));
-      point.addEventListener("pointerleave", () => highlight(points.find((star) => star === document.activeElement)));
-      point.addEventListener("blur", () => highlight(null));
-    });
-    controls.forEach((button) => button.addEventListener("click", () => {
-      const lens = button.dataset.atlasLens;
-      controls.forEach((control) => {
-        const selected = control === button;
-        control.classList.toggle("is-selected", selected);
-        control.setAttribute("aria-pressed", String(selected));
-      });
-      points.forEach((point) => point.classList.toggle("is-dim", lens !== "all" && !point.dataset.lenses.split(",").includes(lens)));
-      if (status) status.textContent = lens === "all"
-        ? "这里显示当前回看时的归属；新的经历到来后，它也可以改变。"
-        : "亮起的故事回应这个视角。其余的经历仍在原处，也可以随时走过去。";
-    }));
-  }
-
   const fragments = [...document.querySelectorAll("[data-fragment]")];
   if (fragments.length && "IntersectionObserver" in window) {
     const rail = [...document.querySelectorAll(".scene-rail a")];

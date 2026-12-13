@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ description or rearrange.description }}">
-  <meta name="theme-color" content="#173a2b">
+  <meta name="theme-color" content="#080d1b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title }} — {{ rearrange.title }}">
   <meta property="og:description" content="{{ description or rearrange.description }}">
@@ -21,12 +21,12 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="rearrange-header" data-header>
     <div class="rearrange-nav-shell">
-      <a class="rearrange-brand" href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}" aria-label="返回把世界重新编排星图">
+      <a class="rearrange-brand" href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}" aria-label="把世界重新编排首页">
         <img src="{{ '/assets/images/arabidopsis-mark.png' | relativeUrl(page.url) }}" alt="" width="32" height="32">
         <span>把世界重新编排</span>
       </a>
       <nav aria-label="互动故事导航">
-        <a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}">星图</a>
+        <a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}{% if scene %}?focus={{ scene.slug }}{% endif %}#constellations">星图</a>
         <a class="rearrange-nav-home" href="{{ '/' | relativeUrl(page.url) }}">主页</a>
         <a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a>
         <button class="ambient-toggle" type="button" aria-label="播放空灵背景音乐" aria-pressed="false" data-ambient-toggle>♫ 氛围音：关</button>
@@ -37,7 +37,7 @@
   <footer class="rearrange-footer">
     <div class="shell">
       <div><strong>{{ rearrange.title }}</strong><p>136 页书稿 · 日记选段 · 仍在变化的阅读路径</p></div>
-      <div><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}">星图</a><a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a><a href="{{ '/' | relativeUrl(page.url) }}">主页</a></div>
+      <div><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}{% if scene %}?focus={{ scene.slug }}{% endif %}#constellations">星图</a><a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a><a href="{{ '/' | relativeUrl(page.url) }}">主页</a></div>
     </div>
   </footer>
   <script src="{{ '/assets/js/site.js' | versionedAssetUrl(page.url) }}" defer></script>

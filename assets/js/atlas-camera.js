@@ -5,8 +5,6 @@
   const points = [...world.querySelectorAll("[data-map-node]")];
   const byId = new Map(points.map((point) => [point.dataset.mapNode, point]));
   const zoomLabel = document.querySelector("[data-atlas-zoom]");
-  const worldWidth = Number(viewport.dataset.worldWidth);
-  const worldHeight = Number(viewport.dataset.worldHeight);
   let width = viewport.clientWidth, height = viewport.clientHeight;
   let camera = { x: 0, y: 0, scale: .75 };
   let frame = 0;
@@ -17,20 +15,179 @@
   let dragged = false;
 
   const fitScale = () => Math.min(width / worldWidth, height / worldHeight) * .91;
-  const clamp = (scale) => Math.max(Math.min(.18, fitScale()), Math.min(2.2, scale));
+  const clamp = (scale) => Math.max(mode === "all" ? fitScale() : .67, Math.min(2.2, scale));
+  const controls = [...document.querySelectorAll("[data-atlas-lens]")];
+  const clusters = [...viewport.querySelectorAll("[data-cluster]")];
+  const jump = document.querySelector("[data-atlas-jump]");
+  const status = document.querySelector("[data-lens-status]");
+  const caption = document.querySelector("[data-atlas-caption-title]");
+  const note = document.querySelector("[data-atlas-caption-note]");
+  const edges = [...world.querySelectorAll("[data-atlas-edge]")].map(path => ({
+    path, a: byId.get(path.dataset.from), b: byId.get(path.dataset.to)
+  }));
+  const groups = clusters.map(label => {
+    const group = points.filter(p => p.dataset.lenses.split(",")[0] === label.dataset.cluster);
+    const mean = key => group.reduce((sum, p) => sum + Number(p.dataset[key]), 0) / group.length;
+    return { label, x: mean("nodeX"), y: mean("nodeY") };
+  });
+  const requested = new URLSearchParams(location.search).get("focus");
+  let origin = byId.get(requested) || byId.get(viewport.dataset.homeFocus) || points[0];
+  let mode = "near";
+  const positions = new Map();
+  let worldWidth, worldHeight;
+  const place = (p, x, y, side = "") => {
+    positions.set(p, { x, y });
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+    p.dataset.side = side;
+  };
+
+  // Only real, direct links enter the close-up. Two banks leave a clear
+  // channel for the lines. On phones the labels sit above or below the stars.
+  function arrangeNeighbors() {
+    const related = edges.filter(e => e.a === origin || e.b === origin)
+      .map(e => e.a === origin ? e.b : e.a);
+    const narrow = width < 720;
+    const rows = Math.ceil(related.length / 2);
+    viewport.style.minHeight = narrow ? "" : rows * 110 + 90 + "px";
+    height = viewport.clientHeight;
+    worldWidth = width;
+    worldHeight = narrow ? Math.max(height, (Math.ceil(rows / 2) * 2 + 1) * 116) : height;
+    const cx = worldWidth / 2, cy = worldHeight / 2 - 12;
+    place(origin, cx, cy, "center");
+    related.forEach((point, i) => {
+      const sign = i % 2 ? 1 : -1;
+      const row = Math.floor(i / 2);
+      if (narrow) {
+        const above = row % 2 === 0;
+        const distance = 124 + Math.floor(row / 2) * 116;
+        place(point, cx + sign * width * .235, cy + (above ? -distance + 20 : distance), above ? "above" : "below");
+      } else {
+        const count = sign === 1 ? Math.floor(related.length / 2) : rows;
+        const t = count === 1 ? 0 : (row / (count - 1) - .5) * 2;
+        const reach = Math.min(width * .29, cx - (width >= 960 ? 238 : 187));
+        const delta = Math.min(cy - 66, 142 + 50 * (count - 2));
+        place(point, cx + sign * (reach - Math.abs(t) * 42), cy + t * delta + sign * 16, sign === 1 ? "right" : "left");
+      }
+    });
+    status.textContent = related.length + " 篇与它相连";
+  }
+
+  function arrange() {
+    positions.clear();
+    viewport.dataset.view = mode;
+    viewport.classList.remove("is-overview");
+    viewport.classList.toggle("is-narrow", width < 720);
+    if (mode !== "near") {
+      viewport.style.minHeight = "";
+      height = viewport.clientHeight;
+    }
+    if (mode === "near") arrangeNeighbors();
+    else if (mode === "all") {
+      worldWidth = Number(viewport.dataset.worldWidth);
+      worldHeight = Number(viewport.dataset.worldHeight);
+      for (const p of points) place(p, Number(p.dataset.nodeX), Number(p.dataset.nodeY));
+      status.textContent = points.length + " 篇故事";
+    } else {
+      // A story may belong to more than one lens. Pull all matches into view,
+      // even those whose primary color puts them in another constellation.
+      const matches = points.filter(p => p.dataset.lenses.split(",").includes(mode)).reverse();
+      const columns = Math.max(2, Math.floor(width / 215));
+      const rows = Math.ceil(matches.length / columns);
+      worldWidth = Math.max(width, columns * 210);
+      worldHeight = Math.max(height, rows * 128 + 38);
+      matches.forEach((p, i) => {
+        const row = Math.floor(i / columns), col = i % columns;
+        const x = (col + .5) * worldWidth / columns + (row % 2 ? -1 : 1) * 7;
+        place(p, x, 64 + row * 128 + Math.sin(col * 2 + row) * 14);
+      });
+      status.textContent = matches.length + " 篇相关故事";
+    }
+    world.style.width = worldWidth + "px";
+    world.style.height = worldHeight + "px";
+    for (const p of points) {
+      p.hidden = !positions.has(p);
+    }
+    for (const { path, a, b } of edges) {
+      const start = positions.get(a), end = positions.get(b);
+      path.removeAttribute("d");
+      if (!start || !end || (mode === "near" && a !== origin && b !== origin)) continue;
+      path.classList.toggle("is-local", mode === "all" && Math.hypot(end.x - start.x, end.y - start.y) < 620);
+      if (mode === "near") {
+        // Leave the middle horizontally before curving to each satellite.
+        const hub = positions.get(origin);
+        const outer = a === origin ? end : start;
+        const dx = outer.x - hub.x;
+        const reach = width < 720 ? Math.max(1.55, 570 / width) : Math.min(1, Math.max(.78, 210 / Math.abs(dx)));
+        const x = hub.x + dx * reach;
+        path.setAttribute("d", `M${hub.x} ${hub.y} C${x} ${hub.y} ${x} ${outer.y} ${outer.x} ${outer.y}`);
+      } else {
+        path.setAttribute("d", `M${start.x} ${start.y} L${end.x} ${end.y}`);
+      }
+    }
+    maskLabels();
+    highlight(null);
+  }
+
+  // Measure in world coordinates once per layout. The cutouts then pan and
+  // scale with the paths, so even a wrapped title stays clear of the lines.
+  function maskLabels() {
+    const mask = world.querySelector("[data-label-mask]");
+    const bounds = world.getBoundingClientRect();
+    const scale = bounds.width / worldWidth;
+    const holes = Array.from(positions.keys(), point => {
+      const r = point.querySelector(".atlas-star-text").getBoundingClientRect();
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", (r.left - bounds.left) / scale);
+      rect.setAttribute("y", (r.top - bounds.top) / scale);
+      rect.setAttribute("width", r.width / scale);
+      rect.setAttribute("height", r.height / scale);
+      rect.setAttribute("rx", 6);
+      return rect;
+    });
+    mask.replaceChildren(...holes);
+  }
+
+  function highlight(point) {
+    const selected = point || (mode === "near" ? origin : null);
+    const connected = new Set();
+    for (const { path, a, b } of edges) {
+      const active = path.hasAttribute("d") && (selected === a || selected === b);
+      path.classList.toggle("is-active", active);
+      if (active) { connected.add(a); connected.add(b); }
+    }
+    for (const p of positions.keys()) p.classList.toggle("is-connected", connected.has(p));
+    const control = controls.find(c => c.dataset.atlasLens === mode);
+    caption.textContent = selected?.dataset.atlasTitle || control.textContent.trim();
+    note.textContent = selected?.dataset.atlasNote || (mode === "all"
+      ? "选择星群查看这一类故事，或从目录定位一篇。"
+      : "星点的颜色对应主要视角。同一篇故事可以出现在多个视角里。");
+  }
+
   function render() {
+    // Keep the chart within reach even after a long drag.
+    camera.x = Math.min(width * .8, Math.max(width * .2 - worldWidth * camera.scale, camera.x));
+    camera.y = Math.min(height * .8, Math.max(height * .2 - worldHeight * camera.scale, camera.y));
     world.style.transform = `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`;
-    viewport.dataset.scale = String(camera.scale);
-    viewport.classList.toggle("is-overview", camera.scale < .48);
+    const overview = mode === "all" && camera.scale < .66;
+    viewport.classList.toggle("is-overview", overview);
+    for (const { label, x, y } of groups) {
+      label.hidden = !overview;
+      if (!label.hidden) {
+        label.style.left = camera.x + x * camera.scale + "px";
+        label.style.top = camera.y + y * camera.scale + "px";
+      }
+    }
     if (zoomLabel) zoomLabel.textContent = Math.round(camera.scale * 100) + "%";
     frame = 0;
   }
   const requestRender = () => { if (!frame) frame = requestAnimationFrame(render); };
   function centerOn(point, scale = camera.scale) {
-    if (!point) return;
+    const pos = positions.get(point);
+    if (!pos) return;
     camera.scale = clamp(scale);
-    camera.x = width / 2 - Number(point.dataset.nodeX) * camera.scale;
-    camera.y = height / 2 - Number(point.dataset.nodeY) * camera.scale - 18;
+    camera.x = width / 2 - pos.x * camera.scale;
+    camera.y = height / 2 - pos.y * camera.scale - 18;
     requestRender();
   }
   function zoomAt(scale, x = width / 2, y = height / 2) {
@@ -48,14 +205,21 @@
     requestRender();
   }
   function home() {
-    if (width < 640) { centerOn(byId.get(viewport.dataset.homeFocus) || points[0], .85); return; }
-    camera.scale = .75;
-    camera.x = width / 2 - Number(viewport.dataset.homeX) * camera.scale;
-    camera.y = height / 2 - Number(viewport.dataset.homeY) * camera.scale;
+    if (mode === "all") { fit(); return; }
+    camera.scale = Math.min(1, width / worldWidth);
+    camera.x = (width - worldWidth * camera.scale) / 2;
+    const offset = (height - worldHeight * camera.scale) / 2;
+    camera.y = mode === "near" ? offset : Math.max(0, offset);
     requestRender();
   }
-  home();
-  render();
+  function choose(view) {
+    mode = view;
+    for (const control of controls) control.setAttribute("aria-pressed", String(control.dataset.atlasLens === mode));
+    jump.value = mode === "near" ? origin.dataset.mapNode : "";
+    arrange();
+    home();
+  }
+  choose(mode);
 
   function beginPinch() {
     const [a, b] = [...pointers.values()];
@@ -66,6 +230,7 @@
   }
   viewport.addEventListener("pointerdown", (event) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.target.closest("button")) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     last = { x: event.clientX, y: event.clientY };
     if (pointers.size === 1) dragged = false;
@@ -108,7 +273,7 @@
   viewport.addEventListener("pointercancel", finish);
   viewport.addEventListener("lostpointercapture", finish);
   viewport.addEventListener("click", (event) => {
-    if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
+    if (event.detail && Date.now() < suppressClickUntil) { event.preventDefault(); event.stopPropagation(); }
   }, true);
   viewport.addEventListener("wheel", (event) => {
     if (!event.ctrlKey && !event.metaKey) return;
@@ -117,7 +282,7 @@
     zoomAt(camera.scale * Math.exp(-event.deltaY * .003), event.clientX - rect.left, event.clientY - rect.top);
   }, { passive: false });
   viewport.addEventListener("keydown", (event) => {
-    if (event.target !== viewport) return;
+    if (event.target.closest("button")) return;
     const step = event.shiftKey ? 190 : 90;
     if (event.key === "ArrowLeft") camera.x += step;
     else if (event.key === "ArrowRight") camera.x -= step;
@@ -133,44 +298,39 @@
   });
   viewport.addEventListener("focusin", (event) => {
     const point = event.target.closest("[data-map-node]");
-    if (!point || pointers.size) return;
-    const x = camera.x + Number(point.dataset.nodeX) * camera.scale;
-    const y = camera.y + Number(point.dataset.nodeY) * camera.scale;
-    if (camera.scale < .48 || x < 130 || x > width - 130 || y < 60 || y > height - 110) centerOn(point, Math.max(.85, camera.scale));
+    if (!point || pointers.size || (mode === "near" && point === origin && frame)) return;
+    const label = point.querySelector(".atlas-star-text").getBoundingClientRect();
+    const rect = viewport.getBoundingClientRect();
+    if (camera.scale < .66 || label.left < rect.left || label.right > rect.right || label.top < rect.top || label.bottom > rect.bottom) {
+      centerOn(point, Math.min(1, Math.max(.85, camera.scale)));
+    }
   });
   document.querySelector("[data-atlas-zoom-in]")?.addEventListener("click", () => zoomAt(camera.scale * 1.25));
   document.querySelector("[data-atlas-zoom-out]")?.addEventListener("click", () => zoomAt(camera.scale / 1.25));
-  document.querySelector("[data-atlas-fit]")?.addEventListener("click", fit);
   document.querySelector("[data-atlas-home]")?.addEventListener("click", home);
-  document.querySelectorAll("[data-atlas-lens]").forEach((control) => control.addEventListener("click", () => {
-    const lens = control.dataset.atlasLens;
-    if (lens === "all") { home(); return; }
-    const matching = points.filter((point) => point.dataset.lenses.split(",")[0] === lens);
-    if (!matching.length) return;
-    const centerX = matching.reduce((sum, point) => sum + Number(point.dataset.nodeX), 0) / matching.length;
-    const centerY = matching.reduce((sum, point) => sum + Number(point.dataset.nodeY), 0) / matching.length;
-    if (width < 640) {
-      const nearest = [...matching].sort((a, b) => Math.hypot(Number(a.dataset.nodeX)-centerX, Number(a.dataset.nodeY)-centerY)-Math.hypot(Number(b.dataset.nodeX)-centerX, Number(b.dataset.nodeY)-centerY))[0];
-      centerOn(nearest, .85);
-      return;
-    }
-    camera.scale = .75;
-    camera.x = width / 2 - centerX * camera.scale;
-    camera.y = height / 2 - centerY * camera.scale;
-    requestRender();
-  }));
-  document.querySelector("[data-atlas-jump]")?.addEventListener("change", (event) => {
-    const point = byId.get(event.target.value);
-    if (!point) return;
-    centerOn(point, Math.max(.85, camera.scale));
-    point.focus({ preventScroll: true });
+  controls.forEach(control => control.addEventListener("click", () => choose(control.dataset.atlasLens)));
+  clusters.forEach(label => label.addEventListener("click", () => choose(label.dataset.cluster)));
+  jump.addEventListener("change", () => {
+    origin = byId.get(jump.value) || origin;
+    choose("near");
+    origin.focus({ preventScroll: true });
   });
+  for (const point of points) {
+    point.addEventListener("pointerenter", () => { if (!pointers.size) highlight(point); });
+    point.addEventListener("focus", () => highlight(point));
+    point.addEventListener("pointerleave", () => highlight(positions.has(document.activeElement) ? document.activeElement : null));
+    point.addEventListener("blur", () => highlight(null));
+    point.addEventListener("click", event => {
+      if (camera.scale >= .66 || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      origin = point;
+      choose("near");
+    });
+  }
   new ResizeObserver(() => {
-    const centerX = (width / 2 - camera.x) / camera.scale;
-    const centerY = (height / 2 - camera.y) / camera.scale;
+    if (width === viewport.clientWidth && height === viewport.clientHeight) return;
     width = viewport.clientWidth; height = viewport.clientHeight;
-    camera.x = width / 2 - centerX * camera.scale;
-    camera.y = height / 2 - centerY * camera.scale;
-    requestRender();
+    arrange();
+    home();
   }).observe(viewport);
 })();

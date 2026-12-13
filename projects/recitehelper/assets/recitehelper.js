@@ -43,6 +43,12 @@ tabList.addEventListener("keydown", event => {
   tabs[next].focus();
 });
 
+document.querySelectorAll("[data-demo]").forEach(link => {
+  link.addEventListener("click", () => {
+    selectTab(tabs.indexOf(document.getElementById(link.dataset.demo)));
+  });
+});
+
 selectTab(0);
 tabList.hidden = false;
 

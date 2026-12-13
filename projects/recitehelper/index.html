@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ReciteHelper 是一款 Windows 课程复习软件。用课程资料智能出题，按章练习和批改，可以按章节组卷或导入套卷，再根据作答记录安排复习。">
-  <meta name="theme-color" content="#f7f4f6">
+  <meta name="theme-color" content="#fbf9f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ReciteHelper | 课程复习与模拟考试">
   <meta property="og:description" content="用讲义和笔记生成题库，分问练习，按章节组卷并限时作答。">
@@ -34,48 +34,39 @@
   </header>
 
   <main id="main">
-    <section class="hero shell" aria-labelledby="product-name">
-      <div class="hero-intro">
-        <div>
-          <p class="product-category">Windows 课程复习软件</p>
-          <h1 id="product-name">ReciteHelper</h1>
+    <section class="hero" aria-labelledby="product-name">
+      <div class="shell">
+        <h1 id="product-name">ReciteHelper</h1>
+        <p>用讲义智能出题，按章练习，考前模拟考试。<br>FSRS-6 与 cFSRS 根据作答记录安排复习。</p>
+        <div class="actions">
+          <a class="button button-primary" href="#download">下载 Windows 版</a>
+          <a class="button button-quiet" href="#workflow">查看功能 ↓</a>
         </div>
-        <div class="hero-description">
-          <p>用课程资料智能出题，分问作答和批改。考试前可按章节组卷，或导入套卷限时练习。</p>
-          <div class="actions">
-            <a class="button button-primary" href="#workflow">查看功能</a>
-            <a class="button button-quiet" href="#download">下载 Windows 版</a>
-          </div>
-        </div>
-      </div>
-      <div class="promo-gallery">
-        <figure class="promo-main">
-          <a class="promo-image" href="./assets/promo-main.webp" aria-label="查看 ReciteHelper 宣传主图原图">
-            <img src="./assets/promo-main.webp" width="1600" height="900" alt="ReciteHelper 从课程资料到模拟考试。三幅实机画面展示按资料出题、分问批改和限时试卷，练习记录还可用于 FSRS-6 与 cFSRS 智能复习。" fetchpriority="high">
-          </a>
-          <figcaption>画面来自农业昆虫学与植物病理学项目</figcaption>
-        </figure>
-        <div class="promo-pair">
-          <figure>
-            <a class="promo-image" href="./assets/promo-question-bank.webp" aria-label="查看课程题库宣传图原图">
-              <img src="./assets/promo-question-bank.webp" width="1400" height="900" alt="从资料生成课程题库。左侧设置昆虫分类学出题范围并关联笔记，右侧按小问练习。" loading="lazy">
-            </a>
-            <figcaption><a href="#workflow">查看智能出题与练习流程</a></figcaption>
-          </figure>
-          <figure>
-            <a class="promo-image" href="./assets/promo-exam-dashboard.webp" aria-label="查看模拟考试与学习看板宣传图原图">
-              <img src="./assets/promo-exam-dashboard.webp" width="1400" height="900" alt="模拟考试与学习看板。左侧为带倒计时的双页试卷，右侧为学习日历、当日作答与科目统计。" loading="lazy">
-            </a>
-            <figcaption><a href="#dashboard">查看学习看板</a></figcaption>
-          </figure>
-        </div>
+        <a class="answer-preview" href="./assets/promo-main.webp" aria-label="查看 ReciteHelper 宣传主图">
+          <img src="./assets/feedback.png" width="1400" height="925" alt="农业昆虫学练习中，天牛科成虫与幼虫的特征分问批改，原文中用绿色和黄色标出答对和漏答的内容。" fetchpriority="high">
+        </a>
       </div>
     </section>
 
+    <div class="promo-pair shell">
+      <figure>
+        <a class="promo-image" href="./assets/promo-question-bank.webp">
+          <img src="./assets/promo-question-bank.webp" width="1400" height="900" alt="用讲义生成练习题。预览两道小麦病害简答题，检查考查范围和分值。">
+        </a>
+        <figcaption><a href="#workflow" data-demo="tab-generate">查看智能出题流程 →</a></figcaption>
+      </figure>
+      <figure>
+        <a class="promo-image" href="./assets/promo-exam-dashboard.webp">
+          <img src="./assets/promo-exam-dashboard.webp" width="1400" height="900" alt="给自己出一套模拟卷。植物病理学双页试卷上方显示倒计时和交卷按钮。">
+        </a>
+        <figcaption><a href="#workflow" data-demo="tab-exam">查看模拟考试设置 →</a></figcaption>
+      </figure>
+    </div>
+
     <section class="workflow shell" id="workflow" aria-labelledby="workflow-title">
       <div class="section-heading">
-        <h2 id="workflow-title">从课程资料到模拟考试</h2>
-        <p>农业昆虫学项目里的习题来自复习笔记。练习留下的批改和作答记录，可以继续用于订正和复习。</p>
+        <h2 id="workflow-title">从出题到交卷</h2>
+        <p>以农业昆虫学为例，看看一份复习笔记可以怎样用来练习和组卷。</p>
       </div>
       <div class="demo-tabs" data-demo-tabs hidden>
         <button type="button" id="tab-generate" aria-controls="demo-generate">出题</button>

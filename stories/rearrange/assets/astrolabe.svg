@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-350 -320 700 640" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff0c6" stop-opacity=".45"/>
+      <stop offset=".42" stop-color="#ffd292" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ffe2bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ivory" x2="1" y2="1">
+      <stop stop-color="#fffbe4"/><stop offset=".64" stop-color="#ffe4b4"/><stop offset="1" stop-color="#c88f59"/>
+    </linearGradient>
+    <g id="star">
+      <circle r="18" fill="url(#halo)"/>
+      <path d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13" fill="#fff3d1"/>
+    </g>
+    <g id="needle" stroke="#f7d5a0">
+      <path d="M0-225V-246M0-255V-289M-5-279H5"/>
+      <path d="M0-266L-4-251L0-236L4-251Z" fill="#e5bf88"/>
+    </g>
+    <g id="link" stroke="#f9dfaf">
+      <circle r="7"/><circle r="3" fill="#f9dfaf"/>
+    </g>
+  </defs>
+  <g stroke="#edd5ab" stroke-width=".85">
+    <circle r="250" opacity=".46"/><circle r="227" opacity=".72"/>
+    <circle r="236" stroke-width="8" stroke-dasharray=".9 5.28" opacity=".58"/>
+    <circle r="241" stroke-width="16" stroke-dasharray="1.4 30.15" opacity=".8"/>
+    <circle r="183" opacity=".35" stroke-dasharray="2 5"/>
+    <circle r="140" opacity=".25"/><circle r="102" opacity=".56"/>
+    <circle r="97" opacity=".22"/>
+    <path d="M-290 0H290M0-290V290M-176-176L176 176M-176 176L176-176" opacity=".23"/>
+    <ellipse rx="340" ry="131" transform="rotate(-26)" opacity=".78"/>
+    <ellipse rx="274" ry="114" transform="rotate(53)" opacity=".45"/>
+    <path d="M-231-40L-167-64L-116-156L-66-141L0-197L48-172 M125 97L142 48L191 12L216-52 M-173 49L-134 125L-45 158L-17 208" opacity=".72"/>
+  </g>
+  <use href="#needle"/><use href="#needle" transform="rotate(90)"/><use href="#needle" transform="rotate(180)"/><use href="#needle" transform="rotate(-90)"/>
+  <g fill="#fff1cf">
+    <circle cx="-231" cy="-40" r="2.6"/><circle cx="-116" cy="-156" r="2"/><circle cx="-66" cy="-141" r="3"/>
+    <circle cy="-197" r="3"/><circle cx="48" cy="-172" r="1.8"/><circle cx="125" cy="97" r="2"/>
+    <circle cx="142" cy="48" r="3.2"/><circle cx="216" cy="-52" r="2"/>
+    <circle cx="-173" cy="49" r="2.5"/><circle cx="-134" cy="125" r="2"/><circle cx="-17" cy="208" r="1.8"/>
+  </g>
+  <use href="#link" x="-167" y="-64"/><use href="#link" x="191" y="12"/>
+  <use href="#star" x="-45" y="158"/><use href="#star" x="-116" y="-156"/>
+  <use href="#star" x="159" y="172"/><use href="#star" x="-291" y="165"/>
+  <use href="#star" x="280" y="-181"/><use href="#star" x="115" y="-146"/>
+  <circle r="181" fill="url(#halo)"/>
+  <circle r="82" fill="#16283f" fill-opacity=".67"/>
+  <path d="M9-81.5A82 82 0 1 0 79 22A71 71 0 0 1 9-81.5Z" fill="url(#ivory)"/>
+  <path d="M-21-74Q-105 12 36 65M-8-77Q-91 16 51 53M-33-69Q-113 5 21 71" stroke="#b98451" stroke-width=".8" opacity=".5"/>
+  <use href="#star" transform="translate(23 -26) scale(1.95)"/>
+  <use href="#star" transform="translate(51 -4) scale(.56)"/>
+  <use href="#star" transform="translate(-6 0) scale(.46)"/>
+</svg>
