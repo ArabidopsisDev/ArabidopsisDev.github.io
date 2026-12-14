@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ page.url | absoluteUrl }}">
   <link rel="icon" href="{{ '/assets/images/arabidopsis-mark.png' | relativeUrl(page.url) }}" type="image/png">
+  {% if scene %}<link rel="preload" as="image" href="{{ '/stories/rearrange/assets/story-panorama.webp' | relativeUrl(page.url) }}">{% endif %}
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | versionedAssetUrl(page.url) }}">
   <link rel="stylesheet" href="{{ '/assets/css/rearrange.css' | versionedAssetUrl(page.url) }}">
   <title>{{ title }} — {{ rearrange.title }}</title>
@@ -34,9 +35,9 @@
     </div>
   </header>
   <main id="main">{{ content | safe }}</main>
-  <footer class="rearrange-footer">
+  <footer class="rearrange-footer" id="story-footer">
     <div class="shell">
-      <div><strong>{{ rearrange.title }}</strong><p>136 页书稿 · 日记选段 · 仍在变化的阅读路径</p></div>
+      <div><strong>{{ rearrange.title }}</strong><p>136 页书稿与日记选段，仍在变化的阅读路径</p></div>
       <div><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}{% if scene %}?focus={{ scene.slug }}{% endif %}#constellations">星图</a><a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a><a href="{{ '/' | relativeUrl(page.url) }}">主页</a></div>
     </div>
   </footer>

@@ -13,19 +13,19 @@ const complete = (value) => /[。！？][”’」』）】]?$/u.test(value)
 
 const movements = [
   {
-    id: "unknown", number: "I", title: "走向未知", english: "THE WAY OF IGNORANCE",
+    id: "unknown", number: "I", title: "走向未知", english: "The Way of Ignorance",
     quote: "为了抵达你所不知道的地方，你必须走一条通往无知的路。",
     description: "旧硬盘、第一扇窗口、考场和农田。知道得越多，越能看见证据与经验之间的空白。",
     color: "#b8c7ff", symbol: "✦", start: "archive-seams",
   },
   {
-    id: "release", number: "II", title: "练习放手", english: "THE WAY OF DISPOSSESSION",
+    id: "release", number: "II", title: "练习放手", english: "The Way of Dispossession",
     quote: "为了拥有你未曾拥有的东西，你必须走一条放弃拥有之路。",
     description: "规则、时间、成绩和关系。放下掌控的幻觉之后，人与作品才有继续生长的空间。",
     color: "#f1c39b", symbol: "◌", start: "toy-constitution",
   },
   {
-    id: "becoming", number: "III", title: "成为尚未成为的我", english: "THE WAY IN WHICH YOU ARE NOT",
+    id: "becoming", number: "III", title: "成为尚未成为的我", english: "The Way in Which You Are Not",
     quote: "为了抵达你目前未抵达的地方，你必须走一条你目前未曾走过之路。",
     description: "视频、陌生专业、真实用户和共同完成的项目。身份不是答案，而是在行动里渐渐改变的东西。",
     color: "#a5e4d6", symbol: "✧", start: "many-voices",
