@@ -47,7 +47,8 @@ const arrangement = {
     lenses: ["unknown", "becoming"], x: 59, y: 15,
     routes: [
       sceneRoute("first-window", "让表达进入一个会响应的窗口", "文字、视频与程序，也曾在同一块硬盘里相遇。"),
-      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。")
+      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。"),
+      sceneRoute("apple-or-meteorite", "那次背着吉他去考试", "音乐和美术二选一，一只画得像陨石的苹果帮我拿了主意。")
     ]
   },
   "borrowed-time": {
@@ -116,7 +117,8 @@ for (const excerpt of diary.episodes) {
   const routes = excerpt.connections.map((link) => sceneRoute(link.to, link.label, link.note));
   encounters.push({
     ...excerpt, movement: "release", movementInfo: edition.movementById.release,
-    era: excerpt.date, question: excerpt.intro, lead: "依据相关日记与书稿材料，重新串联的后续经历。", kind: "diary",
+    era: excerpt.date, question: excerpt.intro, kind: "diary",
+    lead: excerpt.sourceKind === "chat" ? "根据我在群里的发言整理，保留当时的说法和后来的补记。" : "依据相关日记与书稿材料，重新串联的后续经历。",
     x: 66, y: 39, routes, turn: routes[0], passages: [],
     narrative: { paragraphs: [...excerpt.paragraphs], hingeAfter: Math.floor(excerpt.paragraphs.length / 2) }
   });
@@ -195,7 +197,7 @@ for (const scene of encounters) {
   scene.routes = scene.routes.map((route) => {
     const destination = mapById[route.slug];
     if (!destination) throw new Error("Missing story route: " + scene.slug + " -> " + route.slug);
-    return { ...route, title: destination.title, label: route.label === "再看一段相连的经历" ? destination.title : route.label, note: route.note || destination.question, kind: destination.kind, range: destination.era };
+    return { ...route, title: destination.title, label: route.label === "再看一段相连的经历" ? destination.title : route.label, note: route.note || destination.question, kind: destination.kind, sourceKind: destination.sourceKind, range: destination.era };
   });
   scene.turn = scene.routes[0];
 }

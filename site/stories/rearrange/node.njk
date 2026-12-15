@@ -15,7 +15,6 @@ eleventyComputed:
     <div class="scene-hero-inner shell">
       <div class="scene-route"><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}?focus={{ scene.slug }}#constellations">← 返回星图</a><span>把世界重新编排</span></div>
       <div class="scene-title-page">
-        <div class="scene-lenses" aria-label="阅读视角">{% for lens in rearrangeAtlas.lenses %}{% if lens.id in scene.lenses %}<span>{{ lens.title }}</span>{% endif %}{% endfor %}</div>
         <p class="scene-movement-name" lang="en">{{ scene.movementInfo.english }}</p>
         <div class="scene-title-ornament" aria-hidden="true"><span>{{ scene.movementInfo.symbol }}</span></div>
         <h1{% if scene.title.length > 14 %} class="scene-title-long"{% endif %}>{% for part in scene.title.split('，') %}<span class="scene-title-part">{{ part }}{% if not loop.last %}，{% endif %}</span>{% endfor %}</h1>
@@ -23,6 +22,7 @@ eleventyComputed:
       </div>
       <a class="scene-scroll-cue" href="#scene-reading"><span>向下阅读</span><span aria-hidden="true">↓</span></a>
     </div>
+    <div class="scene-mist" aria-hidden="true"></div>
     <div class="scene-curtain" aria-hidden="true"></div>
     <script>
       // Start before the first paint. Direct links and history restores keep their scroll position.
@@ -44,19 +44,17 @@ eleventyComputed:
       }
     </script>
   </header>
-  <div class="scene-reading-shell shell" id="scene-reading">
-    <aside class="scene-rail" aria-label="阅读进度"><div class="scene-rail-inner"><p>MEMOIR / {{ scene.era }}</p><span>{{ scene.title }}</span><div class="scene-rail-rule" aria-hidden="true"></div><small>{{ scene.question }}</small><div class="scene-rail-progress" data-scene-progress></div></div></aside>
+  <div class="scene-reading-shell" id="scene-reading">
     <div class="scene-reading scene-narrative">
       {% for paragraph in scene.narrative.paragraphs %}
       <p data-fragment>{{ paragraph }}</p>
       {% if loop.index == scene.narrative.hingeAfter %}
-      <aside class="crossing{% if scene.turn.kind == 'diary' %} crossing-present{% endif %}" aria-label="交叉线索"><div class="crossing-glyph" aria-hidden="true">✧</div><div><p>{{ '还有一段日记与这里相连' if scene.turn.kind == 'diary' else '还有一段经历与这里相连' }}</p><h3>{{ scene.turn.label }}</h3><span>{{ scene.turn.note }}</span></div><a href="{{ scene.turn.href | relativeUrl(page.url) }}">去读这一段 ↗</a></aside>
+      <aside class="crossing{% if scene.turn.kind == 'diary' %} crossing-present{% endif %}" aria-label="交叉线索"><div class="crossing-glyph" aria-hidden="true">✧</div><div><p>{{ '还有一段日记与这里相连' if scene.turn.kind == 'diary' and scene.turn.sourceKind != 'chat' else '还有一段经历与这里相连' }}</p><h3>{{ scene.turn.label }}</h3><span>{{ scene.turn.note }}</span></div><a href="{{ scene.turn.href | relativeUrl(page.url) }}">去读这一段 ↗</a></aside>
       {% endif %}{% endfor %}
-      {% if scene.readings.length > 1 %}<section class="story-readings" aria-labelledby="readings-title"><h2 id="readings-title">同一条路，后来的读法</h2><p>这里记录回看视角的变化，经历本身的日期仍然保留。</p><ol>{% for reading in scene.readings %}<li><span>{{ reading.label }}</span><strong>{{ reading.lensNames | join('、') }}</strong>{% if reading.note %}<p>{{ reading.note }}</p>{% endif %}</li>{% endfor %}</ol></section>{% endif %}
-      {% if scene.kind == 'diary' %}<details class="source-note"><summary>日记如何进入这段故事？</summary><p>依据相关日记与书稿材料改写、合并，保留尚未确定的结果。</p><ul>{% for reference in scene.sources %}<li>{{ reference }}</li>{% endfor %}</ul></details>{% else %}<details class="source-note"><summary>这段故事从哪里来？</summary><p>依据原书材料删并与重排，保留连续叙述与不确定之处。</p><ul>{% for passage in scene.passages %}<li>书页 {{ passage.page }}　{{ passage.title }}</li>{% endfor %}</ul></details>{% endif %}
     </div>
   </div>
   <section class="scene-exit" id="scene-exit" aria-labelledby="related-title">
+    <div class="scene-mist" aria-hidden="true"></div>
     <div class="shell scene-exit-inner">
       <div class="scene-exit-center">
         <h2 id="related-title">这个问题，<br>还出现在哪里？</h2>
@@ -74,7 +72,7 @@ eleventyComputed:
       <div class="scene-exit-routes"{% if slots %} data-slots="{{ scene.routes.length }}"{% endif %}>
         {% for route in scene.routes %}
         <a{% if slots %} data-slot="{{ slots[loop.index0] }}"{% endif %} href="{{ route.href | relativeUrl(page.url) }}">
-          <span>{{ '日记　' ~ route.range if route.kind == 'diary' else '回忆录' }}</span>
+          <span>{% if route.kind == 'diary' %}{{ '群聊' if route.sourceKind == 'chat' else '日记' }}　{{ route.range }}{% else %}回忆录{% endif %}</span>
           <strong>{% for part in route.label.split('，') %}<span class="scene-title-part">{{ part }}{% if not loop.last %}，{% endif %}</span>{% endfor %}</strong>
           <p>{{ route.note }}</p>
         </a>
@@ -82,4 +80,28 @@ eleventyComputed:
       </div>
     </div>
   </section>
+  <aside class="scene-rail" aria-labelledby="sources-title">
+    <div class="scene-rail-inner">
+      <h2 id="sources-title">本篇来源</h2>
+      <ul>
+        {% if scene.kind == 'diary' %}
+          {% for reference in scene.sources %}
+          {% set dated = reference.match(r/^(\d{4}\.\d{1,2}\.\d{1,2}(?:—\d{1,2}\.\d{1,2})?)(?:\s+|(?=《))(.+)$/) %}
+          <li>{% if dated %}<span class="source-date">{{ dated[1] }}</span>{{ dated[2] }}{% else %}{{ reference }}{% endif %}</li>
+          {% endfor %}
+        {% else %}
+          {% for passage in scene.passages %}
+          <li><span class="source-page">第 {{ passage.page }} 页</span>{{ passage.title }}</li>
+          {% endfor %}
+        {% endif %}
+      </ul>
+      {% if scene.sourceKind == 'chat' %}
+      <p>{{ scene.lead }}</p>
+      {% elif scene.kind == 'diary' %}
+      <p>依据相关日记与书稿材料改写、合并，保留尚未确定的结果。</p>
+      {% else %}
+      <p>依据原书材料删并与重排，保留连续叙述与不确定之处。</p>
+      {% endif %}
+    </div>
+  </aside>
 </article>

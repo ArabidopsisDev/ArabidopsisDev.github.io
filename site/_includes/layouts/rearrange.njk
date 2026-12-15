@@ -30,14 +30,34 @@
         <a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}{% if scene %}?focus={{ scene.slug }}{% endif %}#constellations">星图</a>
         <a class="rearrange-nav-home" href="{{ '/' | relativeUrl(page.url) }}">主页</a>
         <a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a>
-        <button class="ambient-toggle" type="button" aria-label="播放空灵背景音乐" aria-pressed="false" data-ambient-toggle>♫ 氛围音：关</button>
+        <button class="ambient-toggle" type="button" aria-label="播放山谷氛围音" aria-pressed="false" data-ambient-toggle>♫ 氛围音：关</button>
       </nav>
     </div>
   </header>
   <main id="main">{{ content | safe }}</main>
   <footer class="rearrange-footer" id="story-footer">
     <div class="shell">
-      <div><strong>{{ rearrange.title }}</strong><p>136 页书稿与日记选段，仍在变化的阅读路径</p></div>
+      <div>
+        <strong>{{ rearrange.title }}</strong>
+        <p>136 页书稿与日记选段，仍在变化的阅读路径</p>
+        {% if scene and scene.readings.length > 1 %}
+        <div class="story-notes">
+          <details>
+            <summary>同一条路，后来的读法</summary>
+            <p>这里记录回看视角的变化，经历本身的日期仍然保留。</p>
+            <ol>
+              {% for reading in scene.readings %}
+              <li>
+                <span>{{ reading.label }}</span>
+                <strong>{{ reading.lensNames | join('、') }}</strong>
+                {% if reading.note %}<p>{{ reading.note }}</p>{% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+          </details>
+        </div>
+        {% endif %}
+      </div>
       <div><a href="{{ '/stories/rearrange/' | relativeUrl(page.url) }}{% if scene %}?focus={{ scene.slug }}{% endif %}#constellations">星图</a><a href="{{ '/blog/' | relativeUrl(page.url) }}">Blog</a><a href="{{ '/' | relativeUrl(page.url) }}">主页</a></div>
     </div>
   </footer>

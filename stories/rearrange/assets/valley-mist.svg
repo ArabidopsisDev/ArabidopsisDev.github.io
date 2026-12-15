@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="veil" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="120">
+      <stop offset=".19" stop-color="white" stop-opacity="0"/>
+      <stop offset=".3" stop-color="white" stop-opacity=".06"/>
+      <stop offset=".47" stop-color="white" stop-opacity=".43"/>
+      <stop offset=".66" stop-color="white" stop-opacity=".91"/>
+      <stop offset=".81" stop-color="white"/>
+    </linearGradient>
+    <filter id="drift" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .014" numOctaves="4" seed="23" result="cloud"/>
+      <feComponentTransfer in="cloud" result="flow">
+        <feFuncR type="linear" slope="0" intercept=".5"/>
+        <feFuncG type="table" tableValues=".22 .25 .50 .75 .78"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+      <feDisplacementMap in="SourceGraphic" in2="flow" scale="72" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect y="-30" width="1200" height="180" fill="url(#veil)" filter="url(#drift)"/>
+</svg>
