@@ -47,8 +47,7 @@ const arrangement = {
     lenses: ["unknown", "becoming"], x: 59, y: 15,
     routes: [
       sceneRoute("first-window", "让表达进入一个会响应的窗口", "文字、视频与程序，也曾在同一块硬盘里相遇。"),
-      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。"),
-      sceneRoute("apple-or-meteorite", "那次背着吉他去考试", "音乐和美术二选一，一只画得像陨石的苹果帮我拿了主意。")
+      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。")
     ]
   },
   "borrowed-time": {
@@ -124,12 +123,19 @@ for (const excerpt of diary.episodes) {
   });
 }
 const bySlug = Object.fromEntries(encounters.map((scene) => [scene.slug, scene]));
-const retired = {
+const mergedScenes = {
   "toy-constitution": "first-window",
   "let-it-remain-open": "archive-seams",
   "strange-major": "zero-choice"
 };
-for (const [from, into] of Object.entries(retired)) {
+const retired = {
+  ...mergedScenes,
+  "bin-or-bim": "one-am-extra-credit",
+  "forgot-the-mod": "a-score-for-the-bot",
+  "longer-than-the-train": "twelve-in-a-room",
+  "apple-or-meteorite": "laughing-after-class"
+};
+for (const [from, into] of Object.entries(mergedScenes)) {
   const merged = [...bySlug[into].passages, ...edition.sceneBySlug[from].passages];
   bySlug[into].passages = [...new Map(merged.map((passage) => [passage.sourceIndex, passage])).values()];
 }
