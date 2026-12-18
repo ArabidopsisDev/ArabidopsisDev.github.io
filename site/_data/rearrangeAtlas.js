@@ -83,7 +83,8 @@ const arrangement = {
     lenses: ["release", "becoming"], x: 85, y: 55,
     routes: [
       sceneRoute("missing-dialogue", "合作之前，也有过裂隙", "项目不能替关系补造一个完美开头。"),
-      sceneRoute("archive-seams", "仓库留下了什么", "提交能保存协作动作，无法记录生活的全部。")
+      sceneRoute("archive-seams", "仓库留下了什么", "提交能保存协作动作，无法记录生活的全部。"),
+      sceneRoute("two-oranges", "下一次，我们去了青岛", "这趟路上群里出奇地安静。到了现场，我得先去买两块面包板。")
     ]
   },
   "missing-dialogue": {
