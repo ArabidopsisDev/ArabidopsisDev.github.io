@@ -85,7 +85,8 @@ const arrangement = {
       sceneRoute("missing-dialogue", "合作之前，也有过裂隙", "项目不能替关系补造一个完美开头。"),
       sceneRoute("archive-seams", "仓库留下了什么", "提交能保存协作动作，无法记录生活的全部。"),
       sceneRoute("two-oranges", "下一次，我们去了青岛", "这趟路上群里出奇地安静。到了现场，我得先去买两块面包板。"),
-      sceneRoute("take-me-to-the-park", "这一回，我们没有加班", "从只剩一块显示地图的屏幕，到三个人一起把预期功能做完。")
+      sceneRoute("take-me-to-the-park", "这一回，我们没有加班", "从只剩一块显示地图的屏幕，到三个人一起把预期功能做完。"),
+      sceneRoute("one-train-later", "我还以为我没什么朋友", "从青岛回来的路上，我又想起上次一起去北京的那帮人。")
     ]
   },
   "missing-dialogue": {
