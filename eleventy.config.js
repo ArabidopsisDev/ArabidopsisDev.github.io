@@ -7,6 +7,8 @@ import markdownItKatexModule from "@vscode/markdown-it-katex";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 // 题目块：::: question … ::: 与 <question> … </question> 两种写法。
 import questionBlock from "./site/_lib/questionBlock.js";
+import { licenses, groups, reference } from "./site/_lib/no-claude/catalog.js";
+import { writeDownloads } from "./site/_lib/no-claude/downloads.js";
 
 // @vscode/markdown-it-katex ships CommonJS, so the plugin lives on `default`.
 const markdownItKatex = markdownItKatexModule.default ?? markdownItKatexModule;
@@ -91,6 +93,10 @@ export function createMarkdown() {
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.setDataDeepMerge(true);
+  eleventyConfig.addGlobalData("noClaude", { licenses, groups, reference });
+  eleventyConfig.on("eleventy.after", ({ directories, outputMode }) => {
+    if (outputMode === "fs") return writeDownloads(path.join(directories.output, "no-claude"), SITE_URL);
+  });
 
   const markdown = createMarkdown();
   eleventyConfig.setLibrary("md", markdown);

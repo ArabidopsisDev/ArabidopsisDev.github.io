@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 224" fill="none">
+  <defs>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#638474" opacity=".55"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path stroke="#163e32" d="M1 0v4"/>
+    </pattern>
+    <g id="sheet" stroke="#264e41" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M0 0h114l30 30v149H0Z" fill="#fffdf3"/>
+      <path d="M114 0v30h30" fill="#dae4d7"/>
+      <path d="M19 24h63" stroke-width="5"/>
+      <path d="M19 40h86M19 50h106M19 60h94M19 70h106M19 80h58M19 139h105M19 149h56" opacity=".6"/>
+      <path d="M96 161q13-15 8-4t6-1q0 8 7 3l12-3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 30h390v170H0z"/>
+  <g stroke="#264e41" stroke-width="1.6">
+    <path d="M41 54v18m-9-9h18m263 122v14m-7-7h14M328 49h14m-7-7v14"/>
+    <path d="m63 140-19 7m30 11-13 14m0-52-20-3m252-63 14-18m-1 35 20-7"/>
+  </g>
+  <path d="m92 55 142-28 19 16 23 127-168 42z" fill="url(#hatch)"/>
+  <use href="#sheet" transform="translate(85 40) rotate(-11)"/>
+  <use href="#sheet" transform="translate(118 28) rotate(-4)"/>
+  <use href="#sheet" transform="translate(153 12) rotate(8)"/>
+  <g transform="translate(113 106) rotate(-9)" fill="#b4402b">
+    <rect width="211" height="55" rx="5" fill="#fcf0df" stroke="#b4402b" stroke-width="3.6"/>
+    <rect x="5" y="5" width="201" height="45" rx="2" fill="none" stroke="#b4402b" stroke-width="1.4"/>
+    <text x="105.5" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="29" textLength="181" lengthAdjust="spacingAndGlyphs">NO CLAUDE</text>
+  </g>
+</svg>

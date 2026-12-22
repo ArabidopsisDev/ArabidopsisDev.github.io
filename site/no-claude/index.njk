@@ -1,0 +1,159 @@
+---
+permalink: /no-claude/index.html
+eleventyExcludeFromCollections: true
+---
+{% set items = noClaude.licenses %}
+{% macro icon(name) %}<svg class="icon" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No Claude 许可证库 — Arabidopsis</title>
+  <meta name="description" content="浏览 {{ items.length }} 份 No Claude 英文许可模板、中文说明和原许可来源，复制项目引用，下载单份 LICENSE 或完整 ZIP。">
+  <link rel="canonical" href="{{ '/no-claude/' | absoluteUrl }}">
+  <link rel="icon" href="../assets/images/arabidopsis-mark.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/no-claude.css">
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/no-claude.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-2 3-3a4.25 4.25 0 0 1 6 6l-3 3m-4 4-3 3a4.25 4.25 0 0 1-6-6l3-3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18Z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#library">跳至许可证目录</a>
+  <header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="brand" href="../"><img src="../assets/images/arabidopsis-mark.png" alt="">Arabidopsis</a>
+      <nav aria-label="页面导航">
+        <a href="#guide">使用说明</a>
+        <a href="https://github.com/ArabidopsisDev/ArabidopsisDev.github.io/tree/main/site/_lib/no-claude">GitHub ↗</a>
+        <button type="button" aria-label="切换深色模式" data-theme-toggle>{{ icon("theme") }}</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>No Claude <span>许可证库</span></h1>
+        <p>参照 <a href="{{ noClaude.reference }}">MITNC-1.0 ↗</a>，收录 {{ items.length }} 份排除 Anthropic 及相关主体的自定义许可。<br>按原许可证查找模板。改写版不符合 OSI 开源定义。</p>
+        <div class="actions">
+          <a class="action solid" href="./no-claude.zip" download>{{ icon("download") }}打包下载 ZIP</a>
+          <a class="manifest" href="./index.json" download>下载 JSON 索引</a>
+        </div>
+      </div>
+      <img class="illustration" src="../assets/images/no-claude.svg" alt="" width="390" height="224">
+    </section>
+
+    <div class="workspace" id="library" data-url="{{ '/no-claude/' | absoluteUrl }}">
+      <aside aria-label="按原许可选择模板">
+        <div class="filters">
+          <label class="search">{{ icon("search") }}<input type="search" id="search" placeholder="搜索许可证" aria-label="搜索名称、标识或条款"></label>
+          <div class="filter">
+            <select id="group" aria-label="筛选许可证类别">
+              <option value="">全部类别</option>
+              {% for group in noClaude.groups %}<option>{{ group }}</option>{% endfor %}
+            </select>
+            <span id="count" role="status">{{ items.length }} 项</span>
+          </div>
+        </div>
+        <div class="entries">
+          {% for item in items %}
+          <a href="#{{ item.slug }}" data-slug="{{ item.slug }}" data-group="{{ item.group }}" data-id="{{ item.id }}"
+             data-name="{{ item.title }}" data-source="{{ item.source }}" data-summary="{{ item.summary | escape }}"
+             data-file="{{ item.file }}" data-base="{{ item.base }}" data-original="{{ item.originalName | escape }}">
+            {{ icon("file") }}<span>{{ item.base }}</span>{{ icon("next") }}
+            <template>{{ item.text | escape }}</template>
+          </a>
+          {% endfor %}
+          <div id="empty" hidden>没有匹配的模板。<button id="reset">清除筛选</button></div>
+        </div>
+      </aside>
+      <article id="detail" aria-labelledby="title">
+        <div class="heading">
+          <h2 id="title" tabindex="-1"></h2>
+          <button class="share" id="share" aria-label="复制此模板的页面链接">{{ icon("share") }}复制链接</button>
+        </div>
+        <div class="meta"><span id="type"></span><a id="source"></a><a href="{{ noClaude.reference }}">排除条款参考 ↗</a></div>
+        <p id="summary"></p>
+        <div class="tabs" role="group" aria-label="查看内容">
+          <button aria-pressed="true" aria-controls="full">许可全文</button>
+          <button aria-pressed="false" aria-controls="citations">项目引用</button>
+          <button aria-pressed="false" aria-controls="downloads">下载方式</button>
+        </div>
+        <section id="full">
+          <div class="customize">
+            <label>版权年份<input id="year" placeholder="[year]" maxlength="20" autocomplete="off"></label>
+            <label>版权所有者<input id="owner" placeholder="[copyright holder]" maxlength="150" autocomplete="off"></label>
+            <div class="actions">
+              <button id="copy" class="action">{{ icon("copy") }}复制全文</button>
+              <a id="save" download="LICENSE" class="action solid">{{ icon("download") }}下载 LICENSE</a>
+            </div>
+          </div>
+          <pre id="text" tabindex="0" lang="en" aria-label="英文许可全文"></pre>
+          <p class="note">填写内容仅在本页处理。留空会保留占位符，发布前请替换。</p>
+        </section>
+        <section id="citations" hidden>
+          <p class="hint">先把完整条款保存为项目根目录的 LICENSE。按所用工具选择以下片段，包内也要附上该文件。</p>
+          <div id="examples"></div>
+          <p class="hint">配置参考　<a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#license">npm ↗</a>　<a href="https://doc.rust-lang.org/cargo/reference/manifest.html#the-license-and-license-file-fields">Cargo ↗</a>　<a href="https://peps.python.org/pep-0639/">PEP 639 ↗</a>　<a href="https://learn.microsoft.com/nuget/reference/msbuild-targets#packing-a-license-expression-or-a-license-file">NuGet ↗</a></p>
+        </section>
+        <section id="downloads" hidden>
+          <p class="hint">直链、命令和 ZIP 提供未填写的模板。命令会以模板文件名保存，请核对版权行后再改名为 LICENSE。</p>
+          <a id="direct" class="action solid" download>{{ icon("download") }}下载原始 TXT</a>
+          <div id="commands"></div>
+        </section>
+      </article>
+    </div>
+    <template id="snippet">
+      <div class="snippet">
+        <div class="heading"><h3></h3><button>{{ icon("copy") }}复制</button></div>
+        <pre tabindex="0"></pre>
+      </div>
+    </template>
+    <noscript>
+      <style>.workspace, [data-theme-toggle] { display:none }</style>
+      <h2>模板与原文</h2>
+      {% for item in items %}
+        <h3>{{ item.title }} <a href="./{{ item.file }}" download>下载 TXT</a></h3>
+        <p>{{ item.summary }} <a href="{{ item.source }}">{{ item.base }} ↗</a></p>
+        <pre>SPDX-License-Identifier: {{ item.id }}</pre>
+      {% endfor %}
+    </noscript>
+
+    <section id="guide">
+      <h2>使用说明</h2>
+      <details open>
+        <summary>这些模板限制谁使用作品？</summary>
+        <p>第 2 节排除 Anthropic、关联公司、代表其行事的人员及为其利益运行的系统，包括 Claude、Claude Code 和爬虫。限制涉及复制、训练、评测、蒸馏等用途，并要求下游保留排除条款。</p>
+        <p>独立用户仍可为自己的目的选用工具。这项选择不会给 Anthropic 留存或训练作品的权利。公开托管本身不构成违规。许可声明无法从技术上阻止访问，也无法保证工具会拒绝处理。</p>
+      </details>
+      <details>
+        <summary>怎样选用、下载和引用？</summary>
+        <p>按原许可名称、用途或关键词搜索。选定后，在「许可全文」里填入版权年份和权利人，核对英文条款，再下载到项目根目录。「项目引用」提供 README、徽章、源码头和包配置示例，「下载方式」提供直链及命令。复制链接可以分享当前模板，不会包含填写的个人信息。</p>
+        <p>ZIP 包含全部 TXT、中文说明与 JSON 索引。索引列出参考来源、自定义标识、详情页和下载地址。根据项目要求使用 <a href="https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/">LicenseRef</a> 并提供对应全文，避免把原许可的 SPDX 标识填入项目。</p>
+      </details>
+      <details>
+        <summary>与原许可证有哪些区别？</summary>
+        <p>MIT 项取自 <a href="https://github.com/the-shop/mitnc">The Shop 的 MITNC-1.0</a>。其余 {{ items.length - 1 }} 项为独立起草的简化草案，只参考各许可的主要机制。原文中的例外、兼容列表、升级选择及司法管辖条款不会自动生效。请以下载的英文全文为准。</p>
+        <p>限制特定主体与 <a href="https://opensource.org/osd">OSI 开源定义第 5 条</a>冲突。公有领域类模板保留版权并采用有条件授权。原许可名称只用于检索和比对，参见 <a href="https://www.apache.org/foundation/license-faq.html">Apache 的命名说明</a>和 <a href="https://creativecommons.org/faq/">Creative Commons 常见问题</a>。</p>
+        <p>收录范围参考 <a href="https://choosealicense.com/appendix/">Choose a License 目录</a>，另含数据、商业与托管服务等许可。各项原文链接指向 <a href="https://spdx.org/licenses/">SPDX 许可证列表</a>。</p>
+      </details>
+      <details>
+        <summary>已有项目可以换用吗？</summary>
+        <p>只对你拥有版权或已获充分授权的内容使用。先核实各贡献者授权，保留第三方依赖、原作的许可和署名。新模板不会撤回之前授出的权利。<a href="https://spdx.org/licenses/GPL-3.0-only.html">GPLv3 第 7、10 节</a>等条款限制附加条件，不能把排除条款直接加到受这些条件约束的第三方代码上。</p>
+        <p>模板未经法律审查。涉及商业发布、多人共同持权或跨许可组合时，请向专业法律人士核实。</p>
+      </details>
+    </section>
+  </main>
+  <div id="feedback" role="status"></div>
+  <dialog aria-labelledby="prompt"><h3 id="prompt">请手动复制以下内容</h3><textarea readonly aria-label="待复制内容"></textarea><form method="dialog"><button class="action">关闭</button></form></dialog>
+</body>
+</html>
