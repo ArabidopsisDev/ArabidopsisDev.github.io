@@ -32,7 +32,8 @@ const arrangement = {
     lenses: ["unknown", "release"], x: 15, y: 18,
     routes: [
       sceneRoute("borrowed-time", "没有记录的三年，仍然发生过", "档案偏爱作品，生活未必留下文件。"),
-      sceneRoute("missing-dialogue", "有些缺口属于人与人", "没有保存的对白，不等于没有发生的和好。")
+      sceneRoute("missing-dialogue", "有些缺口属于人与人", "没有保存的对白，不等于没有发生的和好。"),
+      sceneRoute("popup-and-thirteenth-room", "连手写日记本，也有我自己编出来的段子", "2019 年暑假的“小哥哥”和 97.92% 概率全是虚构，后来在 2021 年的日记里自己招了。")
     ]
   },
   "first-window": {
@@ -42,14 +43,15 @@ const arrangement = {
       sceneRoute("real-users", "当屏幕开始回应别人", "让窗口听话之后，还要面对别人不照流程行动。"),
       sceneRoute("collective-night", "规则遇见共同维护的人", "一个人的秩序，后来需要让别人也能参与。"),
       sceneRoute("date-8888", "更早一次，在微机室改了系统日期", "初一第一次进微机室，我用 DOS 把电脑变成了 8888 年。"),
-      sceneRoute("twenty-cries-and-a-vbs", "发红头文件以前，先画过弟弟的流程图", "我统计过他哭的二十次，结果被他用一段死循环 VBS 摆了一道。")
+      sceneRoute("twenty-cries-and-a-vbs", "发红头文件以前，先在日记里研究过弟弟", "教他认数、听他背诗是真的；2019 年暑假那叠带百分比的统计表，后来我自己承认几乎全是编出来的。")
     ]
   },
   "many-voices": {
     lenses: ["unknown", "becoming"], x: 59, y: 15,
     routes: [
       sceneRoute("first-window", "让表达进入一个会响应的窗口", "文字、视频与程序，也曾在同一块硬盘里相遇。"),
-      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。")
+      sceneRoute("natural-history", "镜头外还有更大的时间", "火箭、演化史、山路与方言，曾同时吸引我。"),
+      sceneRoute("return-zero-and-eclipse", "剪片、搭服务器和敲崩 C 盘的那个寒假", "还没来得及学很多规则，我已经在一块硬盘上同时试着剪电影、装系统和写花括号日记。")
     ]
   },
   "borrowed-time": {
@@ -57,7 +59,8 @@ const arrangement = {
     routes: [
       sceneRoute("zero-choice", "离开固定课表以后", "进入陌生专业，自由仍要从日常里慢慢寻找。"),
       sceneRoute("many-voices", "时间突然松开时，我做了很多视频", "假期没有把生活自动变成一条规划好的路线。"),
-      sceneRoute("where-am-i-going", "初二那会儿，我还在算能挤出 7200 分钟", "后来上了高中，课表已经替我把一天排满了。")
+      sceneRoute("where-am-i-going", "初二那会儿，我还在算能挤出 7200 分钟", "后来上了高中，课表已经替我把一天排满了。"),
+      sceneRoute("hollow-and-stairs", "走进高中课表以前，日记本停在四月二十日", "听说中考完立刻报辅导班后提不起劲，连最放心的信息模拟考也卡在了爬楼梯递归上。")
     ]
   },
   "zero-choice": {
@@ -73,7 +76,8 @@ const arrangement = {
     routes: [
       sceneRoute("field-questions", "从演化史走到田里", "喜欢辽阔的自然，也需要面对具体知识与劳动。"),
       sceneRoute("many-voices", "给好奇心换一种声音", "文字、视频和游戏都是可能的入口。"),
-      sceneRoute("thirty-four-thousand-steps", "科技馆只剩二十分钟，我去了四楼看火箭", "2019 年跟姥爷去北京，我已经在四层楼里挑了航空和宇宙。")
+      sceneRoute("thirty-four-thousand-steps", "科技馆只剩二十分钟，我去了四楼看火箭", "2019 年跟姥爷去北京，我已经在四层楼里挑了航空和宇宙。"),
+      sceneRoute("doudizhu-on-mars", "2020 年夏天，在日记本里追完天问和毅力", "地生会考考砸的那个星期，我手画了地火发射窗口，算着三枚探测器去火星斗地主。")
     ]
   },
   "field-questions": {
