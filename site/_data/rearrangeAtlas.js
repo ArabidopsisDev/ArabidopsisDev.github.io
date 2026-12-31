@@ -40,7 +40,9 @@ const arrangement = {
     lead: "屏幕第一次回应输入时，我很兴奋。玩具的条例、小程序的注册和不听话的弟弟，也都在那几年里出现。让一个按钮运行，与让别人愿意使用它，是逐渐碰到的两个问题。",
     routes: [
       sceneRoute("real-users", "当屏幕开始回应别人", "让窗口听话之后，还要面对别人不照流程行动。"),
-      sceneRoute("collective-night", "规则遇见共同维护的人", "一个人的秩序，后来需要让别人也能参与。")
+      sceneRoute("collective-night", "规则遇见共同维护的人", "一个人的秩序，后来需要让别人也能参与。"),
+      sceneRoute("date-8888", "更早一次，在微机室改了系统日期", "初一第一次进微机室，我用 DOS 把电脑变成了 8888 年。"),
+      sceneRoute("twenty-cries-and-a-vbs", "发红头文件以前，先画过弟弟的流程图", "我统计过他哭的二十次，结果被他用一段死循环 VBS 摆了一道。")
     ]
   },
   "many-voices": {
@@ -54,7 +56,8 @@ const arrangement = {
     lenses: ["release"], x: 12, y: 46,
     routes: [
       sceneRoute("zero-choice", "离开固定课表以后", "进入陌生专业，自由仍要从日常里慢慢寻找。"),
-      sceneRoute("many-voices", "时间突然松开时，我做了很多视频", "假期没有把生活自动变成一条规划好的路线。")
+      sceneRoute("many-voices", "时间突然松开时，我做了很多视频", "假期没有把生活自动变成一条规划好的路线。"),
+      sceneRoute("where-am-i-going", "初二那会儿，我还在算能挤出 7200 分钟", "后来上了高中，课表已经替我把一天排满了。")
     ]
   },
   "zero-choice": {
@@ -69,7 +72,8 @@ const arrangement = {
     lenses: ["unknown", "becoming"], x: 17, y: 78,
     routes: [
       sceneRoute("field-questions", "从演化史走到田里", "喜欢辽阔的自然，也需要面对具体知识与劳动。"),
-      sceneRoute("many-voices", "给好奇心换一种声音", "文字、视频和游戏都是可能的入口。")
+      sceneRoute("many-voices", "给好奇心换一种声音", "文字、视频和游戏都是可能的入口。"),
+      sceneRoute("thirty-four-thousand-steps", "科技馆只剩二十分钟，我去了四楼看火箭", "2019 年跟姥爷去北京，我已经在四层楼里挑了航空和宇宙。")
     ]
   },
   "field-questions": {

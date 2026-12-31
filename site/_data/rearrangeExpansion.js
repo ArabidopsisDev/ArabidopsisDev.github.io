@@ -20,7 +20,7 @@ function paragraphs(text) {
   return result;
 }
 const definitions = [
-  { slug: "family-film", title: "把很多年前剪进一部电影", sourceIndex: 4, era: "2020—2025", lenses: ["becoming", "release"], question: "七分钟的时间线，装得下多少年的生活？", lead: "给弟弟的毕业电影，从旧录像开始，也留下了成片、工程与记忆之间的接缝。", links: ["archive-seams", "home-morning"], turnLabel: "成片坏了以后，留下的是过程", turnNote: "回到硬盘，看文件如何保存、也如何漏掉生活。" },
+  { slug: "family-film", title: "把很多年前剪进一部电影", sourceIndex: 4, era: "2020—2025", lenses: ["becoming", "release"], question: "七分钟的时间线，装得下多少年的生活？", lead: "给弟弟的毕业电影，从旧录像开始，也留下了成片、工程与记忆之间的接缝。", links: ["archive-seams", "home-morning", "twenty-cries-and-a-vbs"], turnLabel: "成片坏了以后，留下的是过程", turnNote: "回到硬盘，看文件如何保存、也如何漏掉生活。" },
   { slug: "one-person-studio", title: "一个人的工作室", sourceIndex: 5, era: "2018—2026", lenses: ["becoming", "unknown"], question: "部门已经写齐，伙伴却还没有出现。", lead: "MethodBox 先是一个人的招牌，后来才慢慢有别人走进来。", links: ["collective-night", "rules-with-exit", "first-window"], turnLabel: "从空荡的部门表走向真实队友", turnNote: "不同的人愿意回来，比一个组织名称更具体。" },
   { slug: "folders-before-git", title: "文件夹就是版本控制", sourceIndex: 7, era: "2020", lenses: ["unknown"], question: "“最终版”和“.bak”之间，怎样留下学习现场？", lead: "网课、家庭录像、脚本和工程挤在同一块硬盘上；最早的技术问题，也从那里长出来。", links: ["first-window", "family-film", "writer-dashboard"], turnLabel: "从一个目录走回第一扇窗口", turnNote: "文件名很混乱，动手的兴奋却已经发生。" },
   { slug: "machine-registration", title: "考试机为什么要有注册", sourceIndex: 44, era: "2020", lenses: ["becoming", "unknown"], question: "只有五以内加法，却已经安排好了“首发”。", lead: "功能刚能运行，身份、激活、说明和发布仪式就先被写进了一个小程序。", links: ["real-users", "software-for-whom", "rules-with-exit"], turnLabel: "想象中的顾客，后来真的走进来", turnNote: "界面能运行，不代表别人愿意照着它的规则使用。" },
